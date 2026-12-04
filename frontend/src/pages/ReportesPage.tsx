@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { EMPRESA } from '../legal/empresa';
 import { LuDownload, LuFileSpreadsheet, LuPrinter } from 'react-icons/lu';
 import { useData, useStore } from '../services/store';
 import { useAuth } from '../services/auth';
@@ -105,6 +106,7 @@ export default function ReportesPage() {
         <div className="report">
           <div className="print-head">
             <strong>{company}</strong>
+            <span>NIT {EMPRESA.nit} · {EMPRESA.domicilio}</span>
             <h2>Reporte de {report.title.toLowerCase()}</h2>
             <span>{periodLabel(period)} · Generado el {new Date().toLocaleString('es-CO')} por {user?.fullName ?? '—'}</span>
           </div>

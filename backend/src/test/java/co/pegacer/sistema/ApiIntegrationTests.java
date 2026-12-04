@@ -184,7 +184,7 @@ class ApiIntegrationTests {
            .andExpect(jsonPath("$.data.privacyPending").value(true));
         mvc.perform(as("gerencia", get("/api/auth/privacy")))
            .andExpect(jsonPath("$.data.pending").value(true))
-           .andExpect(jsonPath("$.data.version").value("2026-11-25"));
+           .andExpect(jsonPath("$.data.version").value("2026-12-04"));
         mvc.perform(as("gerencia", post("/api/auth/privacy/accept")))
            .andExpect(status().isOk())
            .andExpect(jsonPath("$.data.pending").value(false))
@@ -192,7 +192,7 @@ class ApiIntegrationTests {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"gerencia\",\"password\":\"" + PASSWORD + "\"}"))
            .andExpect(jsonPath("$.data.privacyPending").value(false));
-        assertThat(q("SELECT privacy_version FROM users WHERE username = 'gerencia'", String.class)).isEqualTo("2026-11-25");
+        assertThat(q("SELECT privacy_version FROM users WHERE username = 'gerencia'", String.class)).isEqualTo("2026-12-04");
         assertThat(q("SELECT count(*) FROM audit_log WHERE action = 'ACEPTAR_POLITICA_DATOS'", Integer.class)).isEqualTo(1);
     }
 

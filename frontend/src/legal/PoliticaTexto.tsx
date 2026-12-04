@@ -12,7 +12,8 @@ export default function PoliticaTexto() {
 
       <h3>1. Responsable del tratamiento</h3>
       <dl className="legal-dl">
-        <dt>Razón social</dt><dd>{E.razonSocial}</dd>
+        <dt>Nombre del titular</dt><dd>{E.razonSocial} ({E.tipoPersona.toLowerCase()})</dd>
+        <dt>Nombre comercial</dt><dd>{E.nombreComercial}</dd>
         <dt>NIT</dt><dd>{E.nit}</dd>
         <dt>Domicilio</dt><dd>{E.domicilio}</dd>
         <dt>Dirección</dt><dd>{E.direccion}</dd>
@@ -22,7 +23,7 @@ export default function PoliticaTexto() {
 
       <h3>2. Alcance</h3>
       <p>
-        Esta política aplica a los datos personales que se registran en el Sistema Integral de Producción de {E.razonSocial}{' '}
+        Esta política aplica a los datos personales que se registran en el Sistema Integral de Producción de {E.nombreComercial}{' '}
         (en adelante, "el sistema"), una herramienta de uso interno para controlar la producción, el inventario y las compras.
         Se expide en cumplimiento de la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas que los modifiquen o complementen.
       </p>

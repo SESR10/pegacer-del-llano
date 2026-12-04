@@ -73,7 +73,7 @@ export function AutorizacionDatos() {
         <div className="legal-body">
           <h2><LuShieldCheck /> Autorización para el tratamiento de datos</h2>
           <p className="lead">
-            Hola{user ? `, ${user.fullName}` : ''}. Antes de continuar, lea cómo {EMPRESA.razonSocial} usa y protege sus datos personales.
+            Hola{user ? `, ${user.fullName}` : ''}. Antes de continuar, lea cómo {EMPRESA.nombreComercial} usa y protege sus datos personales.
           </p>
           <div className="legal-scroll" tabIndex={0}><PoliticaTexto /></div>
           <label className="legal-check">
