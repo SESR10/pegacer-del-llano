@@ -40,7 +40,7 @@ export default function LoginPage() {
           <div className="hazard" />
           <div className="login-body">
             <h2>Iniciar sesión</h2>
-            <p className="lead">Ingrese con el usuario que le asignó el administrador.</p>
+            <p className="lead">Ingrese con su usuario. Si es nuevo, use el enlace de invitación que le mandó la administradora.</p>
             <label className="field">
               <span>Usuario</span>
               <input autoFocus autoComplete="username" autoCapitalize="none" value={username} onChange={(e) => setUsername(e.target.value)} />
@@ -53,6 +53,7 @@ export default function LoginPage() {
             <button className="btn-primary" type="submit" disabled={busy}>
               <LuLogIn /> {busy ? 'Ingresando…' : 'Ingresar'}
             </button>
+            <a className="login-forgot" href="#/olvide">¿Olvidó su contraseña?</a>
           </div>
         </form>
         <div className="login-foot">

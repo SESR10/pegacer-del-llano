@@ -15,6 +15,7 @@ import UsuariosPage from './pages/UsuariosPage';
 import ConfiguracionPage from './pages/ConfiguracionPage';
 import PrivacidadPage from './pages/PrivacidadPage';
 import { AutorizacionDatos, PoliticaPublica, useHash } from './pages/LegalScreens';
+import { AceptarInvitacion, OlvideContrasena, RestablecerContrasena, rutaPublica } from './pages/AccesoScreens';
 import {
   ComprasPage, DesperdiciosPage, MateriasPrimasPage, ProduccionPage, ProductosPage, ProductoTerminadoPage, ProveedoresPage,
 } from './pages/ListPages';
@@ -31,6 +32,11 @@ export default function App() {
 function Gate() {
   const { user, privacyPending } = useAuth();
   const hash = useHash();
+  // Enlaces de invitación y de contraseña: se atienden aunque haya otra sesión abierta en este navegador.
+  const publica = LOGIN_REQUIRED ? rutaPublica(hash) : null;
+  if (publica?.tipo === 'invitacion') return <AceptarInvitacion key={publica.token} token={publica.token} />;
+  if (publica?.tipo === 'restablecer') return <RestablecerContrasena key={publica.token} token={publica.token} />;
+  if (publica?.tipo === 'olvide' && !user) return <OlvideContrasena />;
   if (LOGIN_REQUIRED && !user) return hash.startsWith('#/privacidad') ? <PoliticaPublica /> : <LoginPage />;
   // Ley 1581 de 2012: antes de usar el sistema, cada usuario autoriza el tratamiento de sus datos.
   if (LOGIN_REQUIRED && privacyPending) return <AutorizacionDatos />;

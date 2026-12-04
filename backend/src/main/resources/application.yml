@@ -33,6 +33,15 @@ app:
   # Versión vigente de la Política de Tratamiento de Datos (frontend/src/legal). Si se cambia la política,
   # cambie también esta fecha: todos los usuarios deberán aceptarla de nuevo al entrar.
   privacidad.version: ${PRIVACIDAD_VERSION:2026-12-04}
+  # Dirección pública del sistema, para los enlaces de invitación y de contraseña olvidada que van por correo.
+  # Ejemplo: https://pegacer-del-llano-production.up.railway.app (sin / al final). Ver docs/CORREO.md.
+  url-publica: ${APP_URL:}
+  # Correo por la API de Brevo (Railway bloquea SMTP en los planes Free y Hobby). Sin estas variables el sistema
+  # funciona igual: la administradora copia los enlaces y los manda por WhatsApp.
+  correo:
+    brevo-api-key: ${BREVO_API_KEY:}
+    remitente: ${CORREO_REMITENTE:}
+    remitente-nombre: ${CORREO_REMITENTE_NOMBRE:PEGACER DEL LLANO}
   # Solo perfil prod, y solo si la base no tiene usuarios: crea el primer Administrador.
   admin:
     usuario: ${ADMIN_USUARIO:}

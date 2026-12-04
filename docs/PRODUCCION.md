@@ -33,10 +33,12 @@ En `prod` tampoco se publica Swagger (`/swagger-ui.html`).
    | `ADMIN_USUARIO` | Usuario del primer administrador, por ejemplo `santiago` |
    | `ADMIN_CONTRASENA` | Su contraseña (10 caracteres o más) |
    | `ADMIN_NOMBRE` | Nombre completo que se muestra en la pantalla |
+   | `APP_URL`, `BREVO_API_KEY`, `CORREO_REMITENTE` | *(opcionales)* Correo para invitaciones y contraseña olvidada. Ver [CORREO.md](CORREO.md) |
 
 3. **Desplegar** (Railway despliega al guardar las variables). En *Deploy Logs* debe aparecer
    `Primer Administrador creado: <usuario>`. Si el sistema no arranca, el registro dice qué variable falta.
-4. **Entrar** con ese usuario. En **Usuarios** crear a las demás personas con su rol, y en **Configuración**
+4. **Entrar** con ese usuario. En **Usuarios → Invitar trabajador** invitar a las demás personas con su rol
+   (el enlace se manda por WhatsApp o por correo; ver [CORREO.md](CORREO.md) para activar el correo), y en **Configuración**
    revisar el nombre de la empresa, la tolerancia de consumo y los otros costos por cochada.
 5. **Borrar `ADMIN_CONTRASENA`** de las variables (ya no se usa; si se deja, el registro avisa).
 6. **Datos legales.** Antes de cargar datos reales, llenar los datos de la empresa en la política de tratamiento de datos
