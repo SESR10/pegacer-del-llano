@@ -32,7 +32,7 @@ app:
     bloqueo-minutos: ${LOGIN_BLOQUEO_MINUTOS:15}
   # Versión vigente de la Política de Tratamiento de Datos (frontend/src/legal). Si se cambia la política,
   # cambie también esta fecha: todos los usuarios deberán aceptarla de nuevo al entrar.
-  privacidad.version: ${PRIVACIDAD_VERSION:2026-11-25}
+  privacidad.version: ${PRIVACIDAD_VERSION:2026-12-04}
   # Solo perfil prod, y solo si la base no tiene usuarios: crea el primer Administrador.
   admin:
     usuario: ${ADMIN_USUARIO:}

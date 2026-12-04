@@ -51,7 +51,7 @@ Las pruebas automáticas comprueban el bloqueo por intentos, las cabeceras y la 
 
 ### Antes de usar el sistema con datos reales
 
-1. **Llenar los datos del responsable** en `frontend/src/legal/empresa.ts`: razón social, NIT, domicilio,
+1. ~~**Llenar los datos del responsable**~~ (hecho el 2026-12-04 con el RUT; titular persona natural, versión de la política 2026-12-04) en `frontend/src/legal/empresa.ts`: razón social, NIT, domicilio,
    dirección, correo y teléfono para peticiones de datos, y el área o persona que las atiende.
 2. **Revisión por un abogado** del texto de la política (`frontend/src/legal/PoliticaTexto.tsx`).
 3. **Confirmar la región del servidor en Railway** (Settings del servicio → Region) y ajustar `paisServidor`.
