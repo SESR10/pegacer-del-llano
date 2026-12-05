@@ -2,6 +2,7 @@ package co.pegacer.sistema.controller;
 
 import co.pegacer.sistema.dto.*;
 import co.pegacer.sistema.security.Roles;
+import co.pegacer.sistema.service.AccesoService;
 import co.pegacer.sistema.service.AuditService;
 import co.pegacer.sistema.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,10 +20,12 @@ import java.util.List;
 public class UserController {
     private final UserService users;
     private final AuditService audit;
+    private final AccesoService acceso;
 
-    public UserController(UserService users, AuditService audit) {
+    public UserController(UserService users, AuditService audit, AccesoService acceso) {
         this.users = users;
         this.audit = audit;
+        this.acceso = acceso;
     }
 
     @GetMapping("/users")
@@ -37,6 +40,27 @@ public class UserController {
     @PutMapping("/users/{id}")
     public ApiResponse<UserDto> update(@PathVariable Long id, @Valid @RequestBody UserUpdateRequest req) {
         return ApiResponse.ok("Usuario actualizado.", users.update(id, req));
+    }
+
+    /** Enlace para que el usuario cree una contraseña nueva (la administradora lo manda por WhatsApp). */
+    @PostMapping("/users/{id}/reset-link")
+    public ApiResponse<AccesoDtos.EnlaceDto> resetLink(@PathVariable Long id) {
+        return ApiResponse.ok("Enlace creado.", acceso.enlaceRestablecer(id));
+    }
+
+    @GetMapping("/invitations")
+    public ApiResponse<AccesoDtos.InvitacionesDto> invitations() { return ApiResponse.ok(acceso.pendientes()); }
+
+    @PostMapping("/invitations")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<AccesoDtos.EnlaceDto> invite(@Valid @RequestBody AccesoDtos.InvitacionRequest req) {
+        return ApiResponse.ok("Invitación creada.", acceso.invitar(req));
+    }
+
+    @DeleteMapping("/invitations/{id}")
+    public ApiResponse<Void> cancelInvitation(@PathVariable Long id) {
+        acceso.cancelarInvitacion(id);
+        return ApiResponse.ok("Invitación cancelada.", null);
     }
 
     @GetMapping("/audit")

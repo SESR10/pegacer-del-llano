@@ -1,0 +1,3 @@
+# Sistema privado de PEGACER DEL LLANO: no indexar.
+User-agent: *
+Disallow: /

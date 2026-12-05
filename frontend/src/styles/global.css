@@ -706,3 +706,15 @@ a { color: inherit; }
   .quick-action { padding: 14px 16px; min-height: 72px; }
   .section-title { margin: 22px 0 10px; }
 }
+
+/* Invitaciones y contraseña olvidada */
+.login-forgot { justify-self: center; color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
+.login-body h2 { display: flex; align-items: center; gap: 8px; }
+.share-link { display: grid; gap: 10px; }
+.share-link input { font-family: var(--mono); font-size: 12.5px; width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--gray-soft); color: var(--ink); }
+.share-actions a.btn { text-decoration: none; }
+.share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-whatsapp { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+.btn-whatsapp:hover:not(:disabled) { background: #188247; border-color: #188247; color: #fff; }
+.invite-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.invite-row:first-child { border-top: 0; }

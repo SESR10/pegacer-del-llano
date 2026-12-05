@@ -181,3 +181,19 @@ test('cada cargo ve solo su parte del menú y sus accesos', async ({ page }) => 
   await expect(page.locator('.quick-action', { hasText: 'Registrar cochada' })).toBeVisible();
   await expect(page.locator('.quick-action', { hasText: 'Registrar compra' })).toHaveCount(0);
 });
+
+test('invitar a un trabajador da un enlace para WhatsApp y queda pendiente', async ({ page }) => {
+  await go(page, '/usuarios');
+  await page.getByRole('button', { name: 'Invitar trabajador' }).click();
+  const f = page.locator('#invite-form');
+  await f.locator('input').first().fill('Luisa Gómez');
+  await f.locator('select').selectOption('INVENTARIO');
+  await page.locator('.modal-foot .btn-primary').click();
+  await expect(page.getByLabel('Enlace')).toHaveValue(/#\/invitacion\//);
+  await expect(page.getByRole('link', { name: 'Enviar por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=.*invitacion/);
+  await page.locator('.modal-foot').getByText('Listo').click();
+  await expect(page.locator('.invite-row')).toContainText('Luisa Gómez');
+  page.once('dialog', (d) => d.accept());
+  await page.locator('.invite-row').getByRole('button', { name: 'Cancelar' }).click();
+  await expect(page.locator('.invite-row')).toHaveCount(0);
+});
